@@ -48,8 +48,11 @@ class ZenDataset:
     # Per-user lists for fast indexing (item indices in 0..n_items-1)
     hist_pos_lists: List[np.ndarray]
     hist_neg_lists: List[np.ndarray]
+    hist_seen_sets: List[set]     # items seen in history (inside catalog)
     train_seen_sets: List[set]    # all items seen in trainRatings (inside catalog)
     hist_attr_seen_sets: List[set]  # items seen in history + attr_train (inside catalog)
+    attr_pos_sets: List[set]
+    attr_neg_sets: List[set]
     val_pos_sets: List[set]
     val_neg_sets: List[set]
     test_pos_sets: List[set]
@@ -230,8 +233,11 @@ def load_and_split_zen(cfg: ExperimentConfig) -> ZenDataset:
 
     hist_pos_lists: List[np.ndarray] = []
     hist_neg_lists: List[np.ndarray] = []
+    hist_seen_sets: List[set] = []
     train_seen_sets: List[set] = []
     hist_attr_seen_sets: List[set] = []
+    attr_pos_sets: List[set] = []
+    attr_neg_sets: List[set] = []
     val_pos_sets: List[set] = []
     val_neg_sets: List[set] = []
     test_pos_sets: List[set] = []
@@ -263,10 +269,16 @@ def load_and_split_zen(cfg: ExperimentConfig) -> ZenDataset:
         hist_pos_lists.append(np.asarray(hp_idx, dtype=np.int32))
         hist_neg_lists.append(np.asarray(hn_idx, dtype=np.int32))
 
-        ha_seen = set(hp_idx) | set(hn_idx) | set(ap_idx) | set(an_idx)
+        h_seen = set(hp_idx) | set(hn_idx)
+        ap_set = set(ap_idx)
+        an_set = set(an_idx)
+        ha_seen = h_seen | ap_set | an_set
+        hist_seen_sets.append(h_seen)
         hist_attr_seen_sets.append(ha_seen)
         train_seen_sets.append(ha_seen | set(vp_idx) | set(vn_idx))
 
+        attr_pos_sets.append(ap_set)
+        attr_neg_sets.append(an_set)
         val_pos_sets.append(set(vp_idx))
         val_neg_sets.append(set(vn_idx))
         test_pos_sets.append(set(tp_idx))
@@ -348,8 +360,11 @@ def load_and_split_zen(cfg: ExperimentConfig) -> ZenDataset:
         test_neg=test_neg,
         hist_pos_lists=hist_pos_lists,
         hist_neg_lists=hist_neg_lists,
+        hist_seen_sets=hist_seen_sets,
         train_seen_sets=train_seen_sets,
         hist_attr_seen_sets=hist_attr_seen_sets,
+        attr_pos_sets=attr_pos_sets,
+        attr_neg_sets=attr_neg_sets,
         val_pos_sets=val_pos_sets,
         val_neg_sets=val_neg_sets,
         test_pos_sets=test_pos_sets,

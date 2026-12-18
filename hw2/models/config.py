@@ -30,7 +30,7 @@ class ExperimentConfig:
     text_max_length: int = 128
     text_batch_size: int = 256
     tfidf_max_features: int = 60_000
-    svd_components: int = 32
+    svd_components: int = 64
 
     # Base i2i models
     als_factors: int = 64
