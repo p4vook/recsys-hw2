@@ -1,0 +1,35 @@
+# Data, caches, and heavy model artifacts
+data/
+cache/
+artifacts/
+catboost_info/
+
+*.tar.gz
+*.gz
+*.zip
+*.parquet
+*.feather
+*.csv
+*.tsv
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.bin
+*.cbm
+*.lgb
+*.onnx
+*.safetensors
+
+# Python & Jupyter
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+*.log
